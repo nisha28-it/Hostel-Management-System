@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Washing Machine - Hostel Management System</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .laundry-section {
+            padding: 100px 0 40px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Welcome Card */
+        .welcome-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideDown 0.5s ease;
+        }
+
+        .welcome-text {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .welcome-text i {
+            font-size: 3rem;
+            color: #f1c40f;
+        }
+
+        .welcome-text h2 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .welcome-text p {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .token-display {
+            background: rgba(255,255,255,0.2);
+            padding: 15px 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .token-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .token-count {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #f1c40f;
+        }
+
+        .token-expiry {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* Token Card */
+        .token-card {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.3);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .token-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .token-info p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .token-circle {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #f1c40f;
+        }
+
+        .token-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #f1c40f;
+        }
+
+        .token-unit {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        /* Machine Grid */
+        .machine-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .machine-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            animation: fadeIn 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .machine-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .machine-card.available::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: #27ae60;
+        }
+
+        .machine-card.occupied::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: #e74c3c;
+        }
+
+        .machine-card.maintenance::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: #f39c12;
+        }
+
+        .machine-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .machine-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .machine-name i {
+            color: #3498db;
+            margin-right: 8px;
+        }
+
+        .machine-status {
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-available {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-occupied {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-maintenance {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .timer {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .queue-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .queue-info i {
+            color: #3498db;
+        }
+
+        .use-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .use-btn.available {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+        }
+
+        .use-btn.available:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(39, 174, 96, 0.4);
+        }
+
+        .use-btn.occupied {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+        }
+
+        .use-btn.maintenance {
+            background: #95a5a6;
+            color: white;
+            cursor: not-allowed;
+        }
+
+        .use-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* QR Section */
+        .qr-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .qr-header {
+            margin-bottom: 20px;
+        }
+
+        .qr-header h2 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .qr-header h2 i {
+            color: #3498db;
+            margin-right: 8px;
+        }
+
+        .qr-header p {
+            color: #666;
+        }
+
+        .qr-code {
+            width: 250px;
+            height: 250px;
+            margin: 20px auto;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #3498db;
+            position: relative;
+        }
+
+        .qr-code i {
+            font-size: 8rem;
+            color: #2c3e50;
+            animation: pulse 2s infinite;
+        }
+
+        .qr-timer {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #e74c3c;
+            margin: 15px 0;
+        }
+
+        .qr-note {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .qr-note i {
+            color: #27ae60;
+            margin-right: 5px;
+        }
+
+        .cancel-btn {
+            padding: 12px 30px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .cancel-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        /* Block Warning */
+        .block-warning {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: shake 0.5s ease;
+        }
+
+        .block-warning i {
+            font-size: 2.5rem;
+        }
+
+        .block-warning h3 {
+            margin-bottom: 5px;
+        }
+
+        .block-warning p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        /* Emergency Request */
+        .emergency-card {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(243, 156, 18, 0.3);
+        }
+
+        .emergency-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .emergency-header i {
+            font-size: 2rem;
+        }
+
+        .emergency-header h3 {
+            font-size: 1.3rem;
+        }
+
+        .emergency-count {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+        }
+
+        .emergency-select {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .emergency-btn {
+            width: 100%;
+            padding: 15px;
+            background: white;
+            color: #e67e22;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .emergency-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        /* History Card */
+        .history-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f1f1f1;
+        }
+
+        .history-header h3 {
+            color: #2c3e50;
+            font-size: 1.2rem;
+        }
+
+        .history-header h3 i {
+            color: #3498db;
+            margin-right: 8px;
+        }
+
+        .view-all {
+            color: #3498db;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .history-item:hover {
+            transform: translateX(5px);
+            background: #e8f0fe;
+        }
+
+        .history-date {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .history-day {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .history-time {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .history-machine {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #2c3e50;
+        }
+
+        .history-machine i {
+            color: #3498db;
+        }
+
+        .history-status {
+            color: #27ae60;
+            font-weight: 500;
+        }
+
+        .history-status i {
+            margin-right: 3px;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Success Message */
+        .success-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #27ae60;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            animation: slideInRight 0.3s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .welcome-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .welcome-text {
+                flex-direction: column;
+            }
+            
+            .machine-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .history-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-hotel"></i> HostelMS</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="complaint.html">Complaints</a></li>
+                <li><a href="food-feedback.html">Food</a></li>
+                <li><a href="menu-voting.html">Menu Voting</a></li>
+                <li><a href="attendance.html">Attendance</a></li>
+                <li><a href="washing-machine.html" class="active">Laundry</a></li>
+                <li><a href="login.html">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="laundry-section">
+        <div class="container">
+            <!-- Welcome Card -->
+            <div class="welcome-card">
+                <div class="welcome-text">
+                    <i class="fas fa-user-circle"></i>
+                    <div>
+                        <h2>Nisha Sharma</h2>
+                        <p><i class="fas fa-door-open"></i> Room 304 • Block A</p>
+                    </div>
+                </div>
+                <div class="token-display">
+                    <div class="token-label">Weekly Token Status</div>
+                    <div class="token-count" id="tokenCount">1</div>
+                    <div class="token-expiry">expires Sunday</div>
+                </div>
+            </div>
+
+            <!-- Token Card -->
+            <div class="token-card">
+                <div class="token-info">
+                    <h3><i class="fas fa-ticket-alt"></i> Nisha's Weekly Token</h3>
+                    <p>Available for this week • 1 wash per week</p>
+                </div>
+                <div class="token-circle">
+                    <span class="token-number" id="tokenNumber">1</span>
+                    <span class="token-unit">/1</span>
+                </div>
+            </div>
+
+            <!-- Machine Grid -->
+            <div class="machine-grid">
+                <!-- Machine 1 -->
+                <div class="machine-card available" id="machine1">
+                    <div class="machine-header">
+                        <span class="machine-name"><i class="fas fa-tint"></i> Machine 1</span>
+                        <span class="machine-status status-available" id="machine1Status">Available</span>
+                    </div>
+                    <div class="timer" id="machine1Timer">00:00</div>
+                    <div class="queue-info" id="machine1Queue">
+                        <i class="fas fa-users"></i> Queue: 0 people
+                    </div>
+                    <button class="use-btn available" onclick="useMachine(1)" id="machine1Btn">
+                        <i class="fas fa-qrcode"></i> Generate QR Code
+                    </button>
+                </div>
+
+                <!-- Machine 2 -->
+                <div class="machine-card occupied" id="machine2">
+                    <div class="machine-header">
+                        <span class="machine-name"><i class="fas fa-tint"></i> Machine 2</span>
+                        <span class="machine-status status-occupied" id="machine2Status">Occupied</span>
+                    </div>
+                    <div class="timer" id="machine2Timer">15:30</div>
+                    <div class="queue-info" id="machine2Queue">
+                        <i class="fas fa-users"></i> Queue: 2 people
+                    </div>
+                    <button class="use-btn occupied" onclick="joinQueue(2)" id="machine2Btn">
+                        <i class="fas fa-clock"></i> Join Queue
+                    </button>
+                </div>
+
+                <!-- Machine 3 -->
+                <div class="machine-card maintenance" id="machine3">
+                    <div class="machine-header">
+                        <span class="machine-name"><i class="fas fa-tint"></i> Machine 3</span>
+                        <span class="machine-status status-maintenance" id="machine3Status">Maintenance</span>
+                    </div>
+                    <div class="timer" id="machine3Timer">--:--</div>
+                    <div class="queue-info" id="machine3Queue">
+                        <i class="fas fa-tools"></i> Under repair
+                    </div>
+                    <button class="use-btn maintenance" disabled id="machine3Btn">
+                        <i class="fas fa-ban"></i> Unavailable
+                    </button>
+                </div>
+            </div>
+
+            <!-- QR Code Section -->
+            <div class="qr-section" id="qrSection" style="display: none;">
+                <div class="qr-header">
+                    <h2><i class="fas fa-qrcode"></i> Scan QR Code</h2>
+                    <p>Scan this QR code on Machine <span id="selectedMachine"></span> to start</p>
+                </div>
+                <div class="qr-code" id="qrCode">
+                    <i class="fas fa-qrcode"></i>
+                </div>
+                <div class="qr-timer" id="qrTimer">05:00</div>
+                <p class="qr-note"><i class="fas fa-info-circle"></i> QR Code expires in 5 minutes</p>
+                <button class="cancel-btn" onclick="cancelQR()">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+            </div>
+
+            <!-- Block Warning -->
+            <div class="block-warning" id="blockWarning" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div>
+                    <h3>Account Blocked!</h3>
+                    <p>You have used 3 extra attempts. Your account is blocked for 7 days. Contact warden to unblock.</p>
+                </div>
+            </div>
+
+            <!-- Emergency Request Card -->
+            <div class="emergency-card">
+                <div class="emergency-header">
+                    <i class="fas fa-ambulance"></i>
+                    <h3>Emergency Wash Request</h3>
+                    <span class="emergency-count" id="emergencyCount">0/2 used this month</span>
+                </div>
+                <p>Need to wash urgently? Submit request for approval (max 2 per month)</p>
+                <select class="emergency-select" id="emergencyReason">
+                    <option value="">Select reason</option>
+                    <option value="sick">🤒 Sick - Need clean clothes</option>
+                    <option value="sports">🏆 Sports match/tournament</option>
+                    <option value="event">🎉 Important event</option>
+                    <option value="other">📝 Other</option>
+                </select>
+                <button class="emergency-btn" onclick="requestEmergency()">
+                    <i class="fas fa-paper-plane"></i> Submit Request
+                </button>
+            </div>
+
+            <!-- Usage History -->
+            <div class="history-card">
+                <div class="history-header">
+                    <h3><i class="fas fa-history"></i> Recent Usage</h3>
+                    <a href="#" class="view-all" onclick="viewAllHistory()">View All</a>
+                </div>
+                <div class="history-list" id="historyList">
+                    <div class="history-item">
+                        <div class="history-date">
+                            <span class="history-day">Monday</span>
+                            <span class="history-time">10:30 AM</span>
+                        </div>
+                        <div class="history-machine">
+                            <i class="fas fa-tint"></i> Machine 1
+                        </div>
+                        <span class="history-status"><i class="fas fa-check-circle"></i> Completed</span>
+                    </div>
+                    <div class="history-item">
+                        <div class="history-date">
+                            <span class="history-day">Last Sunday</span>
+                            <span class="history-time">8:15 PM</span>
+                        </div>
+                        <div class="history-machine">
+                            <i class="fas fa-tint"></i> Machine 2
+                        </div>
+                        <span class="history-status"><i class="fas fa-check-circle"></i> Completed</span>
+                    </div>
+                    <div class="history-item">
+                        <div class="history-date">
+                            <span class="history-day">Last Saturday</span>
+                            <span class="history-time">4:20 PM</span>
+                        </div>
+                        <div class="history-machine">
+                            <i class="fas fa-tint"></i> Machine 1
+                        </div>
+                        <span class="history-status"><i class="fas fa-check-circle"></i> Completed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Token Management System
+        let tokenCount = 1;
+        let extraAttempts = 0;
+        let emergencyUsed = 0;
+        let qrTimer = null;
+        let selectedMachine = null;
+
+        // Load user data from localStorage
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserData();
+            updateTokenDisplay();
+            startMachineTimers();
+            checkWeeklyReset();
+        });
+
+        // Check and reset token weekly
+        function checkWeeklyReset() {
+            const lastReset = localStorage.getItem('lastTokenReset');
+            const today = new Date();
+            const sunday = new Date();
+            sunday.setDate(sunday.getDate() + (7 - sunday.getDay()) % 7);
+            
+            if (!lastReset || new Date(lastReset).getDay() === 0) {
+                // Reset token every Sunday
+                tokenCount = 1;
+                extraAttempts = 0;
+                saveUserData();
+            }
+        }
+
+        // Load user data
+        function loadUserData() {
+            const saved = JSON.parse(localStorage.getItem('washData')) || {
+                tokenCount: 1,
+                extraAttempts: 0,
+                emergencyUsed: 0,
+                blocked: false
+            };
+            
+            tokenCount = saved.tokenCount;
+            extraAttempts = saved.extraAttempts;
+            emergencyUsed = saved.emergencyUsed;
+            
+            if (saved.blocked) {
+                document.getElementById('blockWarning').style.display = 'flex';
+                disableAllButtons();
+            }
+            
+            updateTokenDisplay();
+            document.getElementById('emergencyCount').textContent = `${emergencyUsed}/2 used this month`;
+        }
+
+        // Save user data
+        function saveUserData() {
+            localStorage.setItem('washData', JSON.stringify({
+                tokenCount: tokenCount,
+                extraAttempts: extraAttempts,
+                emergencyUsed: emergencyUsed,
+                blocked: extraAttempts >= 3
+            }));
+        }
+
+        // Update token display
+        function updateTokenDisplay() {
+            document.getElementById('tokenCount').textContent = tokenCount;
+            document.getElementById('tokenNumber').textContent = tokenCount;
+        }
+
+        // Use machine function
+        function useMachine(machineNumber) {
+            if (tokenCount <= 0) {
+                handleExtraAttempt();
+                return;
+            }
+            
+            selectedMachine = machineNumber;
+            
+            // Deduct token
+            tokenCount--;
+            updateTokenDisplay();
+            
+            // Show QR section
+            document.getElementById('selectedMachine').textContent = machineNumber;
+            document.getElementById('qrSection').style.display = 'block';
+            
+            // Start QR timer
+            startQRTimer();
+            
+            // Update machine status
+            updateMachineStatus(machineNumber, 'occupied');
+            
+            // Add to history
+            addToHistory(machineNumber);
+            
+            saveUserData();
+            showMessage('QR Code generated! Scan on machine within 5 minutes', 'success');
+        }
+
+        // Handle extra attempts
+        function handleExtraAttempt() {
+            extraAttempts++;
+            
+            if (extraAttempts === 1) {
+                showMessage('⚠️ Warning: You have used your weekly token', 'warning');
+            } else if (extraAttempts === 2) {
+                showMessage('🚫 Second extra attempt: 24-hour block started', 'error');
+                blockUser(24);
+            } else if (extraAttempts >= 3) {
+                document.getElementById('blockWarning').style.display = 'flex';
+                showMessage('🔴 Account blocked for 7 days. Contact warden.', 'error');
+                blockUser(168);
+            }
+            
+            saveUserData();
+        }
+
+        // Block user
+        function blockUser(hours) {
+            const blockUntil = new Date();
+            blockUntil.setHours(blockUntil.getHours() + hours);
+            localStorage.setItem('blockUntil', blockUntil.toISOString());
+            disableAllButtons();
+        }
+
+        // Disable all buttons
+        function disableAllButtons() {
+            document.querySelectorAll('.use-btn').forEach(btn => {
+                btn.disabled = true;
+            });
+        }
+
+        // Join queue
+        function joinQueue(machineNumber) {
+            showMessage(`Added to queue for Machine ${machineNumber}. You are #3 in line`, 'info');
+        }
+
+        // Start QR timer
+        function startQRTimer() {
+            let timeLeft = 300; // 5 minutes in seconds
+            const timerElement = document.getElementById('qrTimer');
+            
+            if (qrTimer) clearInterval(qrTimer);
+            
+            qrTimer = setInterval(() => {
+                timeLeft--;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(qrTimer);
+                    cancelQR();
+                    showMessage('QR Code expired', 'warning');
+                }
+                
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // Cancel QR
+        function cancelQR() {
+            clearInterval(qrTimer);
+            document.getElementById('qrSection').style.display = 'none';
+            
+            // Refund token
+            tokenCount++;
+            updateTokenDisplay();
+            
+            if (selectedMachine) {
+                updateMachineStatus(selectedMachine, 'available');
+            }
+            
+            saveUserData();
+        }
+
+        // Update machine status
+        function updateMachineStatus(machineNumber, status) {
+            const statusElement = document.getElementById(`machine${machineNumber}Status`);
+            const btnElement = document.getElementById(`machine${machineNumber}Btn`);
+            const machineCard = document.getElementById(`machine${machineNumber}`);
+            
+            machineCard.className = `machine-card ${status}`;
+            
+            if (status === 'available') {
+                statusElement.className = 'machine-status status-available';
+                statusElement.textContent = 'Available';
+                btnElement.className = 'use-btn available';
+                btnElement.innerHTML = '<i class="fas fa-qrcode"></i> Generate QR Code';
+                btnElement.disabled = false;
+            } else if (status === 'occupied') {
+                statusElement.className = 'machine-status status-occupied';
+                statusElement.textContent = 'Occupied';
+                btnElement.className = 'use-btn occupied';
+                btnElement.innerHTML = '<i class="fas fa-clock"></i> Join Queue';
+            }
+        }
+
+        // Add to history
+        function addToHistory(machineNumber) {
+            const historyList = document.getElementById('historyList');
+            const now = new Date();
+            const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            
+            const historyItem = document.createElement('div');
+            historyItem.className = 'history-item';
+            historyItem.innerHTML = `
+                <div class="history-date">
+                    <span class="history-day">Today</span>
+                    <span class="history-time">${now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}</span>
+                </div>
+                <div class="history-machine">
+                    <i class="fas fa-tint"></i> Machine ${machineNumber}
+                </div>
+                <span class="history-status"><i class="fas fa-clock"></i> In Progress</span>
+            `;
+            
+            historyList.insertBefore(historyItem, historyList.firstChild);
+            
+            // Remove oldest if more than 5
+            if (historyList.children.length > 5) {
+                historyList.removeChild(historyList.lastChild);
+            }
+        }
+
+        // Request emergency
+        function requestEmergency() {
+            const reason = document.getElementById('emergencyReason').value;
+            
+            if (!reason) {
+                showMessage('Please select a reason', 'warning');
+                return;
+            }
+            
+            if (emergencyUsed >= 2) {
+                showMessage('Maximum 2 emergency washes per month', 'error');
+                return;
+            }
+            
+            emergencyUsed++;
+            document.getElementById('emergencyCount').textContent = `${emergencyUsed}/2 used this month`;
+            
+            showMessage('Emergency request submitted for warden approval', 'success');
+            
+            // Simulate approval after 2 seconds
+            setTimeout(() => {
+                tokenCount++;
+                updateTokenDisplay();
+                showMessage('✅ Emergency approved! You have an extra token', 'success');
+            }, 2000);
+            
+            saveUserData();
+        }
+
+        // View all history
+        function viewAllHistory() {
+            showMessage('Viewing all history - Feature coming soon!', 'info');
+        }
+
+        // Start machine timers (simulated)
+        function startMachineTimers() {
+            setInterval(() => {
+                const timerElement = document.getElementById('machine2Timer');
+                let time = timerElement.textContent.split(':');
+                let minutes = parseInt(time[0]);
+                let seconds = parseInt(time[1]);
+                
+                if (minutes > 0 || seconds > 0) {
+                    seconds--;
+                    if (seconds < 0) {
+                        minutes--;
+                        seconds = 59;
+                    }
+                    
+                    if (minutes === 0 && seconds === 0) {
+                        updateMachineStatus(2, 'available');
+                    }
+                    
+                    timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                }
+            }, 1000);
+        }
+
+        // Show message
+        function showMessage(message, type) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'success-message';
+            
+            let icon = 'fa-check-circle';
+            if (type === 'error') icon = 'fa-exclamation-circle';
+            if (type === 'warning') icon = 'fa-exclamation-triangle';
+            if (type === 'info') icon = 'fa-info-circle';
+            
+            msgDiv.innerHTML = `<i class="fas ${icon}"></i> ${message}`;
+            
+            document.body.appendChild(msgDiv);
+            
+            setTimeout(() => {
+                msgDiv.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
+<script>
+    // Logout function - redirects to front page (index.html)
+    function logout() {
+        // Clear session storage
+        sessionStorage.removeItem('currentUser');
+        sessionStorage.removeItem('sessionExpiry');
+        
+        // Show logout message
+        alert('You have been logged out successfully!');
+        
+        // Redirect to front page (index.html) - NOT dashboard
+        window.location.href = '../index.html';  // Go back to main homepage
+    }
+</script>
+<ul class="nav-links">
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="complaint.html">Complaints</a></li>
+    <li><a href="food-feedback.html">Food</a></li>
+    <li><a href="menu-voting.html">Menu Voting</a></li>
+    <li><a href="attendance.html">Attendance</a></li>
+    <li><a href="washing-machine.html" class="active">Laundry</a></li>
+    <li><a href="profile.html">Profile</a></li>
+    <li><a href="#" onclick="logout()" style="color: #e74c3c; font-weight: bold;" class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a></li>
+</ul>
+<script>
+    // Logout function - redirects to homepage (index.html)
+    function logout() {
+        // Clear session storage
+        sessionStorage.removeItem('currentUser');
+        sessionStorage.removeItem('sessionExpiry');
+        
+        // Show logout message
+        alert('You have been logged out successfully! Thank you for using HostelMS.');
+        
+        // Redirect to homepage (index.html) - the page before login
+        window.location.href = '../index.html';  // Goes back to main landing page
+    }
+
+    // Optional: Check if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentUser = sessionStorage.getItem('currentUser');
+        if (!currentUser) {
+            // If not logged in, they can still browse but with limited access
+            console.log('Guest mode - browsing as guest');
+        }
+    });
+</script>
+
+
+
+
+
+
+
+
+
+
+

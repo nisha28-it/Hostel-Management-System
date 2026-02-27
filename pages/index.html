@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Management System - Smart Hostel Solutions</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/homepage.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="main-nav">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-hotel"></i>
+                    <span>Hostel<span class="highlight">MS</span></span>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#benefits">Benefits</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                
+                <div class="nav-buttons">
+                    <a href="pages/login.html" class="btn btn-outline">Login</a>
+                    <a href="pages/register.html" class="btn btn-primary">Register</a>
+                </div>
+                
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="hero-wrapper">
+                <div class="hero-content">
+                    <div class="badge">
+                        <i class="fas fa-robot"></i> AI-Powered Hostel Management
+                    </div>
+                    <h1>Smart Hostel Management System for Modern Living</h1>
+                    <p>Transform your hostel experience with our all-in-one digital solution. Manage complaints, food, attendance, and resources seamlessly.</p>
+                    
+                    <div class="hero-cta">
+                        <a href="pages/register.html" class="btn btn-primary btn-large">
+                            <i class="fas fa-rocket"></i> Get Started Free
+                        </a>
+                        <a href="#demo" class="btn btn-outline btn-large" id="watchDemoBtn">
+                            <i class="fas fa-play-circle"></i> Watch Demo
+                        </a>
+                    </div>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">500+</span>
+                            <span class="stat-label">Happy Students</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Hostels</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">98%</span>
+                            <span class="stat-label">Satisfaction</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-image">
+                    <div class="image-wrapper">
+                        <img src="assets/images/hero-dashboard.png" alt="Hostel Management Dashboard" onerror="this.src='https://via.placeholder.com/600x400?text=Hostel+Management+Dashboard'">
+                        <div class="floating-card card-1">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Complaint Resolved</span>
+                        </div>
+                        <div class="floating-card card-2">
+                            <i class="fas fa-utensils"></i>
+                            <span>Food Feedback</span>
+                        </div>
+                        <div class="floating-card card-3">
+                            <i class="fas fa-face-smile"></i>
+                            <span>Attendance Marked</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-shape">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Why Choose Us</span>
+                <h2>Powerful Features for Smart Hostel Management</h2>
+                <p>Everything you need to manage your hostel efficiently in one place</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Smart Complaint System</h3>
+                    <p>Register electrical and plumbing issues with photos. Track live status and get real-time updates.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Photo-based complaints</li>
+                        <li><i class="fas fa-check"></i> Live tracking</li>
+                        <li><i class="fas fa-check"></i> Priority levels</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Daily Food Feedback</h3>
+                    <p>Rate meals, suggest improvements, and help reduce food waste with real-time feedback.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Star ratings</li>
+                        <li><i class="fas fa-check"></i> Comment system</li>
+                        <li><i class="fas fa-check"></i> Waste tracking</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Smart Menu Planning</h3>
+                    <p>Vote for next day's menu based on available stock. Special requests and allergy alerts.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Stock-based options</li>
+                        <li><i class="fas fa-check"></i> Student voting</li>
+                        <li><i class="fas fa-check"></i> Allergy alerts</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-face-smile"></i>
+                    </div>
+                    <h3>Face Scanner Attendance</h3>
+                    <p>Mark attendance with face recognition. No more proxy. Real-time parent notifications.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Face recognition</li>
+                        <li><i class="fas fa-check"></i> Parent alerts</li>
+                        <li><i class="fas fa-check"></i> Late entry tracking</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-soap"></i>
+                    </div>
+                    <h3>Washing Machine Control</h3>
+                    <p>Biometric access with weekly token system. Fair usage for all students.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Weekly tokens</li>
+                        <li><i class="fas fa-check"></i> QR code access</li>
+                        <li><i class="fas fa-check"></i> Anti-misuse system</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Analytics Dashboard</h3>
+                    <p>Real-time insights into hostel operations. Track occupancy, complaints, and more.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Live statistics</li>
+                        <li><i class="fas fa-check"></i> Reports generation</li>
+                        <li><i class="fas fa-check"></i> Trend analysis</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Simple Process</span>
+                <h2>How It Works</h2>
+                <p>Get started in minutes with our easy-to-use platform</p>
+            </div>
+            
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>Register Account</h3>
+                    <p>Sign up as student, staff, or parent. Complete your profile in minutes.</p>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Join Your Hostel</h3>
+                    <p>Connect to your hostel using unique code or select from list.</p>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Start Using Features</h3>
+                    <p>Access all features - complaints, food, attendance, and more.</p>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Get Notifications</h3>
+                    <p>Receive real-time updates about complaints, menu, and attendance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="benefits-section">
+        <div class="container">
+            <div class="benefits-wrapper">
+                <div class="benefits-content">
+                    <span class="section-subtitle">Why HostelMS?</span>
+                    <h2>Benefits for Everyone</h2>
+                    
+                    <div class="benefits-tabs">
+                        <div class="tab-buttons">
+                            <button class="tab-btn active" data-tab="students">For Students</button>
+                            <button class="tab-btn" data-tab="admins">For Admins</button>
+                            <button class="tab-btn" data-tab="parents">For Parents</button>
+                            <button class="tab-btn" data-tab="staff">For Staff</button>
+                        </div>
+                        
+                        <div class="tab-content active" id="students-tab">
+                            <ul class="benefits-list">
+                                <li><i class="fas fa-check-circle"></i> Quick complaint resolution</li>
+                                <li><i class="fas fa-check-circle"></i> Voice in food selection</li>
+                                <li><i class="fas fa-check-circle"></i> Fair access to resources</li>
+                                <li><i class="fas fa-check-circle"></i> Real-time updates</li>
+                                <li><i class="fas fa-check-circle"></i> Easy attendance marking</li>
+                                <li><i class="fas fa-check-circle"></i> Transparent system</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="tab-content" id="admins-tab">
+                            <ul class="benefits-list">
+                                <li><i class="fas fa-check-circle"></i> Centralized management</li>
+                                <li><i class="fas fa-check-circle"></i> Reduced paperwork</li>
+                                <li><i class="fas fa-check-circle"></i> Data-driven decisions</li>
+                                <li><i class="fas fa-check-circle"></i> Staff performance tracking</li>
+                                <li><i class="fas fa-check-circle"></i> Resource optimization</li>
+                                <li><i class="fas fa-check-circle"></i> Report generation</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="tab-content" id="parents-tab">
+                            <ul class="benefits-list">
+                                <li><i class="fas fa-check-circle"></i> Real-time attendance alerts</li>
+                                <li><i class="fas fa-check-circle"></i> Child's safety tracking</li>
+                                <li><i class="fas fa-check-circle"></i> Complaint status updates</li>
+                                <li><i class="fas fa-check-circle"></i> Mess menu visibility</li>
+                                <li><i class="fas fa-check-circle"></i> Direct communication</li>
+                                <li><i class="fas fa-check-circle"></i> Peace of mind</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="tab-content" id="staff-tab">
+                            <ul class="benefits-list">
+                                <li><i class="fas fa-check-circle"></i> Organized work orders</li>
+                                <li><i class="fas fa-check-circle"></i> Priority-based tasks</li>
+                                <li><i class="fas fa-check-circle"></i> Performance tracking</li>
+                                <li><i class="fas fa-check-circle"></i> Easy communication</li>
+                                <li><i class="fas fa-check-circle"></i> Schedule management</li>
+                                <li><i class="fas fa-check-circle"></i> Feedback system</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="benefits-cta">
+                        <a href="pages/register.html" class="btn btn-primary">Get Started Now</a>
+                    </div>
+                </div>
+                
+                <div class="benefits-image">
+                    <img src="assets/images/benefits.png" alt="Benefits" onerror="this.src='https://via.placeholder.com/500x400?text=Benefits+Illustration'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Video Modal -->
+    <div id="demoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2><i class="fas fa-play-circle"></i> Watch Demo</h2>
+            <div class="video-container">
+                <iframe width="100%" height="400" src="https://www.youtube.com/embed/demo" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <p>See how HostelMS can transform your hostel management experience</p>
+        </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Testimonials</span>
+                <h2>What Our Users Say</h2>
+                <p>Trusted by students, parents, and administrators worldwide</p>
+            </div>
+            
+            <div class="testimonials-slider">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"This system has completely transformed our hostel. Complaints that used to take days now get resolved in hours. The food feedback system has actually improved our mess menu!"</p>
+                    <div class="testimonial-author">
+                        <img src="assets/images/user1.jpg" alt="Rahul Sharma" onerror="this.src='https://via.placeholder.com/50x50?text=R'">
+                        <div>
+                            <h4>Rahul Sharma</h4>
+                            <p>Student, Room 304</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"As a parent, I love getting real-time updates about my child's attendance. The peace of mind knowing they're safe in hostel is priceless. Highly recommended!"</p>
+                    <div class="testimonial-author">
+                        <img src="assets/images/user2.jpg" alt="Mr. Verma" onerror="this.src='https://via.placeholder.com/50x50?text=V'">
+                        <div>
+                            <h4>Mr. Verma</h4>
+                            <p>Parent</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Managing 500+ students was a nightmare before HostelMS. Now everything is organized, digital, and efficient. The washing machine token system ended all fights!"</p>
+                    <div class="testimonial-author">
+                        <img src="assets/images/user3.jpg" alt="Dr. Patil" onerror="this.src='https://via.placeholder.com/50x50?text=P'">
+                        <div>
+                            <h4>Dr. Patil</h4>
+                            <p>Chief Warden</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-wrapper">
+                <h2>Ready to Transform Your Hostel?</h2>
+                <p>Join 500+ hostels already using HostelMS to manage their operations efficiently</p>
+                <div class="cta-buttons">
+                    <a href="pages/register.html" class="btn btn-primary btn-large">
+                        <i class="fas fa-rocket"></i> Get Started Free
+                    </a>
+                    <a href="#contact" class="btn btn-outline btn-large">
+                        <i class="fas fa-headset"></i> Contact Sales
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h2>Get In Touch</h2>
+                    <p>Have questions? We're here to help you 24/7</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Visit Us</h4>
+                                <p>123 Tech Park, Innovation Street, Bangalore - 560001</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <h4>Call Us</h4>
+                                <p>+91 98765 43210</p>
+                                <p>+91 12345 67890</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email Us</h4>
+                                <p>support@hostelms.com</p>
+                                <p>sales@hostelms.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Working Hours</h4>
+                                <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                                <p>Saturday: 10:00 AM - 4:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Send Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Subject">
+                        </div>
+                        <div class="form-group">
+                            <textarea rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-hotel"></i>
+                        <span>Hostel<span class="highlight">MS</span></span>
+                    </div>
+                    <p>Making hostel life smarter and easier since 2024. Trusted by 500+ hostels across India.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#benefits">Benefits</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Features</h4>
+                    <ul>
+                        <li><a href="#">Complaint System</a></li>
+                        <li><a href="#">Food Feedback</a></li>
+                        <li><a href="#">Menu Voting</a></li>
+                        <li><a href="#">Face Attendance</a></li>
+                        <li><a href="#">Washing Machine</a></li>
+                        <li><a href="#">Analytics</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Hostel Management System. All rights reserved. | Designed for Better Hostel Living</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/homepage.js"></script>
+</body>
+</html>

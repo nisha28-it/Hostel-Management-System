@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Feedback - Nisha Hostel Management</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/complaint.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .rating-section {
+            padding: 100px 0 40px;
+            background: #f4f6f9;
+            min-height: 100vh;
+        }
+
+        .meal-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .meal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f1f1f1;
+        }
+
+        .meal-header h2 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+        }
+
+        .meal-time {
+            padding: 5px 15px;
+            background: #3498db;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .meal-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .food-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .food-name {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 5px;
+            margin: 10px 0;
+            font-size: 1.5rem;
+            color: #ddd;
+            cursor: pointer;
+        }
+
+        .rating-stars i.active {
+            color: #f1c40f;
+        }
+
+        .rating-stars i:hover {
+            color: #f1c40f;
+        }
+
+        .food-comment {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .submit-feedback {
+            width: 100%;
+            padding: 12px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .submit-feedback:hover {
+            background: #2980b9;
+        }
+
+        .feedback-stats {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stats-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .stats-header h3 {
+            color: #2c3e50;
+        }
+
+        .user-welcome {
+            background: #f0f7ff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-welcome i {
+            color: #3498db;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-hotel"></i> NishaHostel</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="complaint.html">Complaints</a></li>
+                <li><a href="food-feedback.html" class="active">Food</a></li>
+                <li><a href="menu-voting.html">Menu Voting</a></li>
+                <li><a href="attendance.html">Attendance</a></li>
+                <li><a href="washing-machine.html">Laundry</a></li>
+                <li><a href="login.html">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="rating-section">
+        <div class="container">
+            <div class="complaint-header">
+                <h1><i class="fas fa-utensils"></i> Daily Food Feedback</h1>
+                <p>Nisha, rate your meals and help us improve the menu</p>
+            </div>
+
+            <!-- User Welcome -->
+            <div class="user-welcome">
+                <i class="fas fa-user-circle"></i>
+                <span>Welcome, Nisha! Your feedback helps improve the mess for everyone.</span>
+            </div>
+
+            <!-- Breakfast Card -->
+            <div class="meal-card">
+                <div class="meal-header">
+                    <h2><i class="fas fa-sun"></i> Breakfast</h2>
+                    <span class="meal-time">8:00 AM - 9:30 AM</span>
+                </div>
+                
+                <div class="meal-items">
+                    <div class="food-item" data-meal="breakfast" data-dish="Poha">
+                        <div class="food-name">Poha</div>
+                        <div class="rating-stars" id="stars-breakfast-1">
+                            <i class="far fa-star" data-rating="1"></i>
+                            <i class="far fa-star" data-rating="2"></i>
+                            <i class="far fa-star" data-rating="3"></i>
+                            <i class="far fa-star" data-rating="4"></i>
+                            <i class="far fa-star" data-rating="5"></i>
+                        </div>
+                        <input type="text" class="food-comment" placeholder="Add comment (optional)" id="comment-breakfast-1">
+                    </div>
+
+                    <div class="food-item" data-meal="breakfast" data-dish="Samosa">
+                        <div class="food-name">Samosa</div>
+                        <div class="rating-stars" id="stars-breakfast-2">
+                            <i class="far fa-star" data-rating="1"></i>
+                            <i class="far fa-star" data-rating="2"></i>
+                            <i class="far fa-star" data-rating="3"></i>
+                            <i class="far fa-star" data-rating="4"></i>
+                            <i class="far fa-star" data-rating="5"></i>
+                        </div>
+                        <input type="text" class="food-comment" placeholder="Add comment (optional)" id="comment-breakfast-2">
+                    </div>
+
+                    <div class="food-item" data-meal="breakfast" data-dish="Tea">
+                        <div class="food-name">Tea</div>
+                        <div class="rating-stars" id="stars-breakfast-3">
+                            <i class="far fa-star" data-rating="1"></i>
+                            <i class="far fa-star" data-rating="2"></i>
+                            <i class="far fa-star" data-rating="3"></i>
+                            <i class="far fa-star" data-rating="4"></i>
+                            <i class="far fa-star" data-rating="5"></i>
+                        </div>
+                        <input type="text" class="food-comment" placeholder="Add comment (optional)" id="comment-breakfast-3">
+                    </div>
+                </div>
+                
+                <button class="submit-feedback" onclick="submitMealFeedback('breakfast')">
+                    <i class="fas fa-paper-plane"></i> Submit Breakfast Feedback
+                </button>
+            </div>
+
+            <!-- Lunch Card -->
+            <div class="meal-card">
+                <div class="meal-header">
+                    <h2><i class="fas fa-cloud-sun"></i> Lunch</h2>
+                    <span class="meal-time">1:00 PM - 2:30 PM</span>
+                </div>
+                
+                <div class="meal-items">
+                    <div class="food-item" data-meal="lunch" data-dish="Rajma">
+                        <div class="food-name">Rajma</div>
+                        <div class="rating-stars" id="stars-lunch-1">
+                            <i class="far fa-star" data-rating="1"></i>
+                            <i class="far fa-star" data-rating="2"></i>
+                            <i class="far fa-star" data-rating="3"></i>
+                            <i class="far fa-star" data-rating="4"></i>
+                            <i class="far fa-star" data-rating="5"></i>
+                        </div>
+                        <input type="text" class="food-comment" placeholder="Add comment (optional)" id="comment-lunch-1">
+                    </div>
+
+                    <div class="food-item" data-meal="lunch" data-dish="Rice">
+                        <div class="food-name">Rice</div>
+                        <div class="rating-stars" id="stars-lunch-2">
+                            <i class="far fa-star" data-rating="1"></i>
+                            <i class="far fa-star" data-rating="2"></i>
+                            <i class="far fa-star" data-rating="3"></i>
+                            <i class="far fa-star" data-rating="4"></i>
+                            <i class="far fa-star" data-rating="5"></i>
+                        </div>
+                        <input type="text" class="food-comment" placeholder="Add comment (optional)" id="comment-lunch-2">
+                    </div>
+
+                    <div class="food-item" data-meal="lunch" data-dish="Salad">
+                        <div class="food-name">Salad</div>
+                        <div class="rating-stars" id="stars-lunch-3">
+                            <i class="far fa-star" data-rating="1"></i>
+                            <i class="far fa-star" data-rating="2"></i>
+                            <i class="far fa-star" data-rating="3"></i>
+                            <i class="far fa-star" data-rating="4"></i>
+                            <i class="far fa-star" data-rating="5"></i>
+                        </div>
+                        <input type="text" class="food-comment" placeholder="Add comment (optional)" id="comment-lunch-3">
+                    </div>
+                </div>
+                
+                <button class="submit-feedback" onclick="submitMealFeedback('lunch')">
+                    <i class="fas fa-paper-plane"></i> Submit Lunch Feedback
+                </button>
+            </div>
+
+            <!-- Dinner Card -->
+            <div class="meal-card">
+                <div class="meal-header">
+                    <h2><i class="fas fa-moon"></i> Dinner</h2>
+                    <span class="meal-time">8:00 PM - 9:30 PM</span>
+                </div>
+                
+                <div class="meal-items">
+                    <div class="food-item" data-meal="dinner" data-dish="Roti">
+                        <div class="food-name">Roti</div>
+                        <div class="rating-stars" id="stars-dinner-1">
+                            <i class="far fa-star" data-rating="1"></i>
+                            <i class="far fa-star" data-rating="2"></i>
+                            <i class="far fa-star" data-rating="3"></i>
+                            <i class="far fa-star" data-rating="4"></i>
+                            <i class="far fa-star" data-rating="5"></i>
+                        </div>
+                        <input type="text" class="food-comment" placeholder="Add comment (optional)" id="comment-dinner-1">
+                    </div>
+
+                    <div class="food-item" data-meal="dinner" data-dish="Paneer">
+                        <div class="food-name">Paneer</div>
+                        <div class="rating-stars" id="stars-dinner-2">
+                            <i class="far fa-star" data-rating="1"></i>
+                            <i class="far fa-star" data-rating="2"></i>
+                            <i class="far fa-star" data-rating="3"></i>
+                            <i class="far fa-star" data-rating="4"></i>
+                            <i class="far fa-star" data-rating="5"></i>
+                        </div>
+                        <input type="text" class="food-comment" placeholder="Add comment (optional)" id="comment-dinner-2">
+                    </div>
+
+                    <div class="food-item" data-meal="dinner" data-dish="Dal">
+                        <div class="food-name">Dal</div>
+                        <div class="rating-stars" id="stars-dinner-3">
+                            <i class="far fa-star" data-rating="1"></i>
+                            <i class="far fa-star" data-rating="2"></i>
+                            <i class="far fa-star" data-rating="3"></i>
+                            <i class="far fa-star" data-rating="4"></i>
+                            <i class="far fa-star" data-rating="5"></i>
+                        </div>
+                        <input type="text" class="food-comment" placeholder="Add comment (optional)" id="comment-dinner-3">
+                    </div>
+                </div>
+                
+                <button class="submit-feedback" onclick="submitMealFeedback('dinner')">
+                    <i class="fas fa-paper-plane"></i> Submit Dinner Feedback
+                </button>
+            </div>
+
+            <!-- Feedback Stats -->
+            <div class="feedback-stats">
+                <div class="stats-header">
+                    <h3><i class="fas fa-chart-bar"></i> Nisha's Feedback History</h3>
+                    <div class="view-switch">
+                        <button class="view-btn active" onclick="switchView('day')">Day</button>
+                        <button class="view-btn" onclick="switchView('week')">Week</button>
+                        <button class="view-btn" onclick="switchView('month')">Month</button>
+                    </div>
+                </div>
+
+                <div id="ratingsContainer">
+                    <!-- Ratings will be loaded here dynamically -->
+                </div>
+
+                <!-- Feedback Reward -->
+                <div class="feedback-reward" id="feedbackReward">
+                    <div class="reward-streak">
+                        <span class="streak-count" id="streakCount">5</span>
+                        <span>day streak! 🔥</span>
+                    </div>
+                    <div class="reward-badge" id="rewardBadge">
+                        🍰 Extra dessert on Sunday
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="../js/food.js"></script>
+</body>
+</html>
+<script>
+    // Logout function - redirects to front page (index.html)
+    function logout() {
+        // Clear session storage
+        sessionStorage.removeItem('currentUser');
+        sessionStorage.removeItem('sessionExpiry');
+        
+        // Show logout message
+        alert('You have been logged out successfully!');
+        
+        // Redirect to front page (index.html) - NOT dashboard
+        window.location.href = '../index.html';  // Go back to main homepage
+    }
+</script>
+<ul class="nav-links">
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="complaint.html">Complaints</a></li>
+    <li><a href="food-feedback.html" class="active">Food</a></li>
+    <li><a href="menu-voting.html">Menu Voting</a></li>
+    <li><a href="attendance.html">Attendance</a></li>
+    <li><a href="washing-machine.html">Laundry</a></li>
+    <li><a href="profile.html">Profile</a></li>
+    <li><a href="#" onclick="logout()" style="color: #e74c3c; font-weight: bold;" class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a></li>
+</ul>
+<script>
+    // Logout function - redirects to homepage (index.html)
+    function logout() {
+        // Clear session storage
+        sessionStorage.removeItem('currentUser');
+        sessionStorage.removeItem('sessionExpiry');
+        
+        // Show logout message
+        alert('You have been logged out successfully! Thank you for using HostelMS.');
+        
+        // Redirect to homepage (index.html) - the page before login
+        window.location.href = '../index.html';  // Goes back to main landing page
+    }
+
+    // Optional: Check if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentUser = sessionStorage.getItem('currentUser');
+        if (!currentUser) {
+            // If not logged in, they can still browse but with limited access
+            console.log('Guest mode - browsing as guest');
+        }
+    });
+</script>
+
+
+
+
+
+
+
+
+

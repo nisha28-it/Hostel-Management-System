@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Nisha Hostel Management</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-hotel"></i> NishaHostel</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="complaint.html">Complaints</a></li>
+                <li><a href="food-feedback.html">Food</a></li>
+                <li><a href="menu-voting.html">Menu Voting</a></li>
+                <li><a href="attendance.html">Attendance</a></li>
+                <li><a href="washing-machine.html">Laundry</a></li>
+                <li><a href="login.html">Logout</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <section class="dashboard">
+        <div class="container">
+            <!-- Welcome Card -->
+            <div class="welcome-card">
+                <div class="welcome-text">
+                    <h2>Welcome back, Nisha! 👋</h2>
+                    <p>Room 304 • Block A • B.Tech CSE 3rd Year</p>
+                </div>
+                <div class="date-time">
+                    <p><i class="far fa-calendar"></i> <span id="currentDate"></span></p>
+                    <p><i class="far fa-clock"></i> <span id="currentTime"></span></p>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>2</h3>
+                        <p>Active Complaints</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>85%</h3>
+                        <p>Food Satisfaction</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>95%</h3>
+                        <p>Attendance</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>1/1</h3>
+                        <p>Wash Tokens Left</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Complaints Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-tools"></i> Nisha's Recent Complaints</h3>
+                        <a href="complaint.html" class="view-all">View All</a>
+                    </div>
+                    <div class="complaint-list">
+                        <div class="complaint-item">
+                            <div class="complaint-info">
+                                <h4>Fan not working</h4>
+                                <p><i class="far fa-clock"></i> 2 days ago • Room 304</p>
+                            </div>
+                            <span class="status-badge status-progress">In Progress</span>
+                        </div>
+                        <div class="complaint-item">
+                            <div class="complaint-info">
+                                <h4>Leaky tap</h4>
+                                <p><i class="far fa-clock"></i> Yesterday • Bathroom</p>
+                            </div>
+                            <span class="status-badge status-pending">Pending</span>
+                        </div>
+                        <div class="complaint-item">
+                            <div class="complaint-info">
+                                <h4>Light fuse</h4>
+                                <p><i class="far fa-clock"></i> Last week • Room 304</p>
+                            </div>
+                            <span class="status-badge status-resolved">Resolved</span>
+                        </div>
+                    </div>
+                    <a href="complaint.html" class="card-action">
+                        <i class="fas fa-plus-circle"></i> New Complaint
+                    </a>
+                </div>
+
+                <!-- Today's Menu Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-utensils"></i> Today's Menu</h3>
+                        <a href="food-feedback.html" class="view-all">Feedback</a>
+                    </div>
+                    <div class="menu-list">
+                        <div class="menu-item">
+                            <span class="meal-time">Breakfast (8 AM)</span>
+                            <span class="meal-items">Poha, Samosa, Tea</span>
+                            <span class="rating">★★★★☆</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="meal-time">Lunch (1 PM)</span>
+                            <span class="meal-items">Rajma Rice, Salad, Raita</span>
+                            <span class="rating">★★★★★</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="meal-time">Dinner (8 PM)</span>
+                            <span class="meal-items">Roti, Paneer, Dal</span>
+                            <span class="rating">★★★☆☆</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Voting Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-vote-yea"></i> Vote for Tomorrow</h3>
+                        <span class="timer">Closes in 2h</span>
+                    </div>
+                    <div class="voting-list">
+                        <div class="voting-item">
+                            <div class="voting-info">
+                                <span class="voting-option">🍛 Option A</span>
+                                <span class="voting-dish">Aloo Paratha</span>
+                            </div>
+                            <div class="voting-stats">
+                                <span class="vote-count">45 votes</span>
+                                <button class="vote-btn" data-option="A">Vote</button>
+                            </div>
+                        </div>
+                        <div class="voting-item">
+                            <div class="voting-info">
+                                <span class="voting-option">🍲 Option B</span>
+                                <span class="voting-dish">Chole Bhature</span>
+                            </div>
+                            <div class="voting-stats">
+                                <span class="vote-count">32 votes</span>
+                                <button class="vote-btn" data-option="B">Vote</button>
+                            </div>
+                        </div>
+                        <div class="voting-item">
+                            <div class="voting-info">
+                                <span class="voting-option">🍚 Option C</span>
+                                <span class="voting-dish">Veg Biryani</span>
+                            </div>
+                            <div class="voting-stats">
+                                <span class="vote-count">28 votes</span>
+                                <button class="vote-btn" data-option="C">Vote</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Washing Machine Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-soap"></i> Washing Machine</h3>
+                        <span class="token-badge">1 Token Left</span>
+                    </div>
+                    <div class="machine-status-list">
+                        <div class="machine-status">
+                            <span>Machine 1</span>
+                            <span class="available"><i class="fas fa-circle"></i> Available</span>
+                        </div>
+                        <div class="machine-status">
+                            <span>Machine 2</span>
+                            <span class="occupied"><i class="fas fa-circle"></i> Occupied (15 mins)</span>
+                        </div>
+                        <div class="machine-status">
+                            <span>Machine 3</span>
+                            <span class="available"><i class="fas fa-circle"></i> Available</span>
+                        </div>
+                    </div>
+                    <button class="card-action" onclick="window.location.href='washing-machine.html'">
+                        <i class="fas fa-qrcode"></i> Generate QR Code
+                    </button>
+                </div>
+
+                <!-- Attendance Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-face-smile"></i> Nisha's Today's Attendance</h3>
+                        <a href="attendance.html" class="view-all">View All</a>
+                    </div>
+                    <div class="attendance-list">
+                        <div class="attendance-item">
+                            <span>Morning (7-9 AM)</span>
+                            <span class="status-success">✅ Marked 8:15 AM</span>
+                        </div>
+                        <div class="attendance-item">
+                            <span>Evening (6-9 PM)</span>
+                            <span class="status-pending">⏳ Pending</span>
+                        </div>
+                        <div class="attendance-item">
+                            <span>Night (10-11 PM)</span>
+                            <span class="status-pending">⏳ Not yet</span>
+                        </div>
+                    </div>
+                    <button class="card-action" onclick="window.location.href='attendance.html'">
+                        <i class="fas fa-camera"></i> Scan Face Now
+                    </button>
+                </div>
+
+                <!-- Notifications Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-bell"></i> Nisha's Notifications</h3>
+                        <span class="notification-count">3</span>
+                    </div>
+                    <div class="notification-list">
+                        <div class="notification-item unread">
+                            <i class="fas fa-check-circle" style="color: #27ae60;"></i>
+                            <div>
+                                <p>Fan complaint resolved</p>
+                                <small>2 hours ago</small>
+                            </div>
+                        </div>
+                        <div class="notification-item unread">
+                            <i class="fas fa-utensils" style="color: #f39c12;"></i>
+                            <div>
+                                <p>Tomorrow's menu announced</p>
+                                <small>5 hours ago</small>
+                            </div>
+                        </div>
+                        <div class="notification-item">
+                            <i class="fas fa-users" style="color: #3498db;"></i>
+                            <div>
+                                <p>Parents notified of Nisha's 10 PM return</p>
+                                <small>Yesterday</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Password Change Option in User Dropdown -->
+    <div class="user-dropdown" style="position: fixed; top: 70px; right: 20px; z-index: 100;">
+        <button class="dropdown-btn" style="background: #3498db; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">
+            <i class="fas fa-user-circle"></i> Nisha <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="dropdown-content" style="display: none; position: absolute; right: 0; background: white; min-width: 200px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-radius: 5px;">
+            <a href="#" onclick="auth.openChangePasswordModal()" style="color: #333; padding: 12px 15px; display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                <i class="fas fa-key"></i> Change Password
+            </a>
+            <a href="#" onclick="viewProfile()" style="color: #333; padding: 12px 15px; display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                <i class="fas fa-user"></i> Profile
+            </a>
+            <a href="login.html" style="color: #333; padding: 12px 15px; display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Toggle dropdown
+        document.querySelector('.dropdown-btn').addEventListener('click', function() {
+            const dropdown = document.querySelector('.dropdown-content');
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        });
+
+        function viewProfile() {
+            alert('Nisha Sharma\nRoom 304\nB.Tech CSE 3rd Year\nEmail: nisha@college.edu\nPhone: +91 98765 43210');
+        }
+    </script>
+
+    <script src="../js/dashboard.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>
+<script>
+    // Logout function - redirects to front page (index.html)
+    function logout() {
+        // Clear session storage
+        sessionStorage.removeItem('currentUser');
+        sessionStorage.removeItem('sessionExpiry');
+        
+        // Show logout message
+        alert('You have been logged out successfully!');
+        
+        // Redirect to front page (index.html) - NOT dashboard
+        window.location.href = '../index.html';  // Go back to main homepage
+    }
+</script>
+<ul class="nav-links">
+    <li><a href="dashboard.html" class="active">Dashboard</a></li>
+    <li><a href="complaint.html">Complaints</a></li>
+    <li><a href="food-feedback.html">Food</a></li>
+    <li><a href="menu-voting.html">Menu Voting</a></li>
+    <li><a href="attendance.html">Attendance</a></li>
+    <li><a href="washing-machine.html">Laundry</a></li>
+    <li><a href="profile.html">Profile</a></li>
+    <li><a href="#" onclick="logout()" style="color: #e74c3c; font-weight: bold;" class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a></li>
+</ul>
+<script>
+    // Logout function - redirects to homepage (index.html)
+    function logout() {
+        // Clear session storage
+        sessionStorage.removeItem('currentUser');
+        sessionStorage.removeItem('sessionExpiry');
+        
+        // Show logout message
+        alert('You have been logged out successfully! Thank you for using HostelMS.');
+        
+        // Redirect to homepage (index.html) - the page before login
+        window.location.href = '../index.html';  // Goes back to main landing page
+    }
+
+    // Optional: Check if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentUser = sessionStorage.getItem('currentUser');
+        if (!currentUser) {
+            // If not logged in, they can still browse but with limited access
+            console.log('Guest mode - browsing as guest');
+        }
+    });
+</script>
+
+
+
+
+
+
+
+
+
+

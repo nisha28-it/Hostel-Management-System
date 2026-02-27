@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nisha's Profile - Hostel Management</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-hotel"></i> NishaHostel</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="complaint.html">Complaints</a></li>
+                <li><a href="food-feedback.html">Food</a></li>
+                <li><a href="menu-voting.html">Menu Voting</a></li>
+                <li><a href="attendance.html">Attendance</a></li>
+                <li><a href="washing-machine.html">Laundry</a></li>
+                <li><a href="profile.html" class="active">Profile</a></li>
+                <li><a href="login.html">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="profile-container">
+        <div class="container">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-cover">
+                    <div class="profile-avatar">
+                        <img src="../assets/images/nisha-avatar.jpg" alt="Nisha Sharma" id="profileAvatar" onerror="this.src='https://via.placeholder.com/150x150?text=N'">
+                        <button class="avatar-edit" onclick="openAvatarUpload()">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+                    <div class="profile-title">
+                        <h1>Nisha Sharma</h1>
+                        <p class="student-badge">
+                            <i class="fas fa-id-card"></i> Student • Room 304 • Block A
+                        </p>
+                        <div class="profile-status">
+                            <span class="status-badge active">
+                                <i class="fas fa-circle"></i> Active
+                            </span>
+                            <span class="status-badge verified">
+                                <i class="fas fa-check-circle"></i> Verified
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Content Grid -->
+            <div class="profile-grid">
+                <!-- Left Column - Personal Info -->
+                <div class="profile-card personal-info">
+                    <div class="card-header">
+                        <h2><i class="fas fa-user"></i> Personal Information</h2>
+                        <button class="edit-btn" onclick="editPersonalInfo()">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                    </div>
+                    
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Full Name</label>
+                            <p id="fullName">Nisha Sharma</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Date of Birth</label>
+                            <p id="dob">15 May 2003</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Gender</label>
+                            <p id="gender">Female</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Blood Group</label>
+                            <p id="bloodGroup">B+</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Phone Number</label>
+                            <p id="phone">+91 98765 43210</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Email</label>
+                            <p id="email">nisha.sharma@college.edu</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Emergency Contact</label>
+                            <p id="emergency">+91 98765 12345 (Father)</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Address</label>
+                            <p id="address">123 Hostel Street, Campus Area</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Academic Info -->
+                <div class="profile-card academic-info">
+                    <div class="card-header">
+                        <h2><i class="fas fa-graduation-cap"></i> Academic Details</h2>
+                    </div>
+                    
+                    <div class="info-list">
+                        <div class="info-row">
+                            <span class="info-label">Registration Number</span>
+                            <span class="info-value">2021CS1001</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Course</span>
+                            <span class="info-value">B.Tech Computer Science</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Year/Semester</span>
+                            <span class="info-value">3rd Year • 6th Semester</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Batch</span>
+                            <span class="info-value">2021-2025</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Admission Date</span>
+                            <span class="info-value">15 July 2021</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Expected Graduation</span>
+                            <span class="info-value">May 2025</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Card - Password Management -->
+                <div class="profile-card security-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-shield-alt"></i> Security & Password</h2>
+                        <span class="security-score" id="securityScore">Strong</span>
+                    </div>
+                    
+                    <div class="password-section">
+                        <!-- Password Strength Meter -->
+                        <div class="password-strength-meter">
+                            <div class="strength-label">
+                                <span>Password Strength</span>
+                                <span class="strength-text" id="strengthText">Strong</span>
+                            </div>
+                            <div class="strength-bars">
+                                <div class="bar active"></div>
+                                <div class="bar active"></div>
+                                <div class="bar active"></div>
+                                <div class="bar active"></div>
+                                <div class="bar"></div>
+                            </div>
+                        </div>
+
+                        <!-- Password Last Changed -->
+                        <div class="password-info">
+                            <div class="info-row">
+                                <span><i class="fas fa-clock"></i> Last Changed</span>
+                                <span>15 January 2024, 10:30 AM</span>
+                            </div>
+                            <div class="info-row">
+                                <span><i class="fas fa-key"></i> Password Age</span>
+                                <span>38 days</span>
+                            </div>
+                            <div class="info-row">
+                                <span><i class="fas fa-history"></i> Previous Changes</span>
+                                <span>3 times</span>
+                            </div>
+                        </div>
+
+                        <!-- Password Actions -->
+                        <div class="password-actions">
+                            <button class="action-btn primary" onclick="openChangePasswordModal()">
+                                <i class="fas fa-key"></i> Change Password
+                            </button>
+                            <button class="action-btn secondary" onclick="openPasswordReminder()">
+                                <i class="fas fa-bell"></i> Set Reminder
+                            </button>
+                            <button class="action-btn outline" onclick="viewPasswordHistory()">
+                                <i class="fas fa-history"></i> View History
+                            </button>
+                        </div>
+
+                        <!-- Two Factor Authentication -->
+                        <div class="two-factor">
+                            <div class="two-factor-header">
+                                <h3><i class="fas fa-mobile-alt"></i> Two-Factor Authentication</h3>
+                                <label class="switch">
+                                    <input type="checkbox" id="twoFactorToggle" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <p>Secure your account with 2FA</p>
+                            <div class="two-factor-methods">
+                                <button class="method-btn active" onclick="set2FAMethod('sms')">
+                                    <i class="fas fa-sms"></i> SMS
+                                </button>
+                                <button class="method-btn" onclick="set2FAMethod('email')">
+                                    <i class="fas fa-envelope"></i> Email
+                                </button>
+                                <button class="method-btn" onclick="set2FAMethod('app')">
+                                    <i class="fas fa-qrcode"></i> Authenticator App
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Login Activity Card -->
+                <div class="profile-card activity-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-history"></i> Recent Login Activity</h2>
+                        <button class="view-all" onclick="viewAllActivity()">View All</button>
+                    </div>
+                    
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon success">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="activity-details">
+                                <p class="activity-device">Chrome on Windows • Current session</p>
+                                <p class="activity-time">Today, 8:15 AM</p>
+                            </div>
+                            <span class="activity-location">Hostel, Room 304</span>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon success">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="activity-details">
+                                <p class="activity-device">iPhone 13 • Safari</p>
+                                <p class="activity-time">Yesterday, 10:30 PM</p>
+                            </div>
+                            <span class="activity-location">Hostel Campus</span>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon warning">
+                                <i class="fas fa-exclamation"></i>
+                            </div>
+                            <div class="activity-details">
+                                <p class="activity-device">Unknown Device • Failed attempt</p>
+                                <p class="activity-time">Yesterday, 2:15 PM</p>
+                            </div>
+                            <span class="activity-location">Unknown IP</span>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon success">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="activity-details">
+                                <p class="activity-device">Samsung Galaxy • Android App</p>
+                                <p class="activity-time">15 Feb 2024, 7:45 AM</p>
+                            </div>
+                            <span class="activity-location">Hostel, Mess</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Linked Devices Card -->
+                <div class="profile-card devices-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-laptop"></i> Trusted Devices</h2>
+                        <button class="manage-btn" onclick="manageDevices()">Manage</button>
+                    </div>
+                    
+                    <div class="devices-list">
+                        <div class="device-item current">
+                            <div class="device-icon">
+                                <i class="fas fa-laptop"></i>
+                            </div>
+                            <div class="device-details">
+                                <p class="device-name">This Device (Current)</p>
+                                <p class="device-info">Chrome • Windows 11 • Last active now</p>
+                            </div>
+                            <span class="device-badge">Trusted</span>
+                        </div>
+                        
+                        <div class="device-item">
+                            <div class="device-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="device-details">
+                                <p class="device-name">iPhone 13</p>
+                                <p class="device-info">Last active 2 hours ago • Safari</p>
+                            </div>
+                            <button class="device-remove" onclick="removeDevice('iphone')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="device-item">
+                            <div class="device-icon">
+                                <i class="fas fa-tablet-alt"></i>
+                            </div>
+                            <div class="device-details">
+                                <p class="device-name">iPad Pro</p>
+                                <p class="device-info">Last active yesterday • Safari</p>
+                            </div>
+                            <button class="device-remove" onclick="removeDevice('ipad')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button class="logout-all-btn" onclick="logoutAllDevices()">
+                        <i class="fas fa-sign-out-alt"></i> Logout from all other devices
+                    </button>
+                </div>
+
+                <!-- Security Questions Card -->
+                <div class="profile-card security-questions">
+                    <div class="card-header">
+                        <h2><i class="fas fa-question-circle"></i> Security Questions</h2>
+                        <button class="edit-btn" onclick="editSecurityQuestions()">
+                            <i class="fas fa-edit"></i> Update
+                        </button>
+                    </div>
+                    
+                    <div class="questions-list">
+                        <div class="question-item">
+                            <p class="question">What is your mother's maiden name?</p>
+                            <p class="answer">•••••••• (Set)</p>
+                        </div>
+                        <div class="question-item">
+                            <p class="question">What was the name of your first pet?</p>
+                            <p class="answer">•••••••• (Set)</p>
+                        </div>
+                        <div class="question-item">
+                            <p class="question">What city were you born in?</p>
+                            <p class="answer">Not set</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Change Password Modal -->
+    <div id="passwordModal" class="password-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-lock"></i> Change Password</h2>
+                <button class="close-btn" onclick="closePasswordModal()">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Current Password -->
+                <div class="form-group">
+                    <label>Current Password</label>
+                    <div class="password-input">
+                        <input type="password" id="currentPassword" placeholder="Enter current password">
+                        <i class="fas fa-eye toggle-password" onclick="togglePassword('currentPassword')"></i>
+                    </div>
+                </div>
+
+                <!-- New Password -->
+                <div class="form-group">
+                    <label>New Password</label>
+                    <div class="password-input">
+                        <input type="password" id="newPassword" placeholder="Enter new password" onkeyup="checkPasswordStrength()">
+                        <i class="fas fa-eye toggle-password" onclick="togglePassword('newPassword')"></i>
+                    </div>
+                    
+                    <!-- Live Password Strength Check -->
+                    <div class="password-strength-live">
+                        <div class="strength-meter">
+                            <div class="meter-bar" id="strengthMeter"></div>
+                        </div>
+                        <span class="strength-status" id="strengthStatus">Weak</span>
+                    </div>
+
+                    <!-- Password Requirements -->
+                    <div class="password-requirements">
+                        <p id="req-length" class="req-item">
+                            <i class="fas fa-times"></i> At least 8 characters
+                        </p>
+                        <p id="req-uppercase" class="req-item">
+                            <i class="fas fa-times"></i> At least 1 uppercase letter
+                        </p>
+                        <p id="req-lowercase" class="req-item">
+                            <i class="fas fa-times"></i> At least 1 lowercase letter
+                        </p>
+                        <p id="req-number" class="req-item">
+                            <i class="fas fa-times"></i> At least 1 number
+                        </p>
+                        <p id="req-special" class="req-item">
+                            <i class="fas fa-times"></i> At least 1 special character
+                        </p>
+                        <p id="req-common" class="req-item">
+                            <i class="fas fa-times"></i> Not a common password
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="form-group">
+                    <label>Confirm New Password</label>
+                    <div class="password-input">
+                        <input type="password" id="confirmPassword" placeholder="Re-enter new password" onkeyup="checkPasswordMatch()">
+                        <i class="fas fa-eye toggle-password" onclick="togglePassword('confirmPassword')"></i>
+                    </div>
+                    <div class="password-match" id="passwordMatch"></div>
+                </div>
+
+                <!-- Additional Options -->
+                <div class="password-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="logoutOthers" checked>
+                        <span>Logout from all other devices</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="notifyEmail">
+                        <span>Send confirmation email</span>
+                    </label>
+                </div>
+
+                <!-- Password Tips -->
+                <div class="password-tips">
+                    <h4><i class="fas fa-lightbulb"></i> Password Tips</h4>
+                    <ul>
+                        <li>Use a mix of letters, numbers, and symbols</li>
+                        <li>Avoid using personal information</li>
+                        <li>Don't reuse passwords from other sites</li>
+                        <li>Change password every 90 days</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closePasswordModal()">Cancel</button>
+                <button class="save-btn" onclick="changePassword()">
+                    <i class="fas fa-save"></i> Update Password
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Password Reminder Modal -->
+    <div id="reminderModal" class="password-modal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h2><i class="fas fa-bell"></i> Set Password Reminder</h2>
+                <button class="close-btn" onclick="closeReminderModal()">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Remind me to change password every</label>
+                    <select id="reminderPeriod">
+                        <option value="30">30 days</option>
+                        <option value="45">45 days</option>
+                        <option value="60" selected>60 days</option>
+                        <option value="90">90 days</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Notification method</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="reminderMethod" value="email" checked> Email
+                        </label>
+                        <label>
+                            <input type="radio" name="reminderMethod" value="sms"> SMS
+                        </label>
+                        <label>
+                            <input type="radio" name="reminderMethod" value="both"> Both
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Additional email for alerts (optional)</label>
+                    <input type="email" id="additionalEmail" placeholder="Enter email">
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeReminderModal()">Cancel</button>
+                <button class="save-btn" onclick="saveReminder()">
+                    <i class="fas fa-check"></i> Save Reminder
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Password History Modal -->
+    <div id="historyModal" class="password-modal">
+        <div class="modal-content medium">
+            <div class="modal-header">
+                <h2><i class="fas fa-history"></i> Password Change History</h2>
+                <button class="close-btn" onclick="closeHistoryModal()">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="history-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Password Changed</h4>
+                            <p>15 January 2024 • 10:30 AM</p>
+                            <small>IP: 192.168.1.105 • Chrome on Windows</small>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Password Changed</h4>
+                            <p>01 December 2023 • 3:45 PM</p>
+                            <small>IP: 192.168.1.100 • iPhone 13</small>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Password Changed</h4>
+                            <p>15 October 2023 • 9:15 AM</p>
+                            <small>IP: 192.168.1.108 • iPad Pro</small>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-icon warning">
+                            <i class="fas fa-exclamation"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Failed Attempt</h4>
+                            <p>10 January 2024 • 2:30 AM</p>
+                            <small>IP: 203.45.67.89 • Unknown Device (Blocked)</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Avatar Upload Modal -->
+    <div id="avatarModal" class="password-modal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h2><i class="fas fa-camera"></i> Update Profile Picture</h2>
+                <button class="close-btn" onclick="closeAvatarModal()">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="avatar-preview">
+                    <img src="../assets/images/nisha-avatar.jpg" alt="Preview" id="avatarPreview">
+                </div>
+                
+                <div class="upload-options">
+                    <button class="upload-btn" onclick="document.getElementById('avatarUpload').click()">
+                        <i class="fas fa-upload"></i> Choose File
+                    </button>
+                    <input type="file" id="avatarUpload" accept="image/*" hidden onchange="previewAvatar()">
+                    
+                    <div class="upload-tips">
+                        <p><i class="fas fa-info-circle"></i> Recommended: Square image, max 2MB</p>
+                        <p><i class="fas fa-ban"></i> No inappropriate content</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeAvatarModal()">Cancel</button>
+                <button class="save-btn" onclick="uploadAvatar()">
+                    <i class="fas fa-save"></i> Save
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/profile.js"></script>
+</body>
+</html>
+<ul class="nav-links">
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="complaint.html">Complaints</a></li>
+    <li><a href="food-feedback.html">Food</a></li>
+    <li><a href="menu-voting.html">Menu Voting</a></li>
+    <li><a href="attendance.html">Attendance</a></li>
+    <li><a href="washing-machine.html">Laundry</a></li>
+    <li><a href="profile.html" class="active">Profile</a></li>
+    <li><a href="#" onclick="logout()" style="color: #e74c3c; font-weight: bold;" class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a></li>
+</ul>

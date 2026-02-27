@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Voting - Hostel Management</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/complaint.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .voting-section {
+            padding: 100px 0 40px;
+            background: #f4f6f9;
+            min-height: 100vh;
+        }
+
+        .stock-display {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stock-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stock-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .stock-item {
+            background: rgba(255,255,255,0.1);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stock-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .stock-qty {
+            font-size: 1.2rem;
+            color: #f1c40f;
+        }
+
+        .voting-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .voting-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        .meal-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #f1f1f1;
+            padding-bottom: 15px;
+        }
+
+        .meal-tab {
+            padding: 10px 25px;
+            background: #f8f9fa;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .meal-tab.active {
+            background: #3498db;
+            color: white;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .option-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .option-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .option-card.selected {
+            border-color: #3498db;
+            background: #f0f7ff;
+        }
+
+        .option-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .option-desc {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .option-votes {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #666;
+        }
+
+        .vote-count {
+            font-weight: 600;
+            color: #3498db;
+        }
+
+        .vote-bar {
+            width: 100%;
+            height: 6px;
+            background: #e1e1e1;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .vote-progress {
+            height: 100%;
+            background: #3498db;
+            transition: width 0.3s ease;
+        }
+
+        .voting-sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .sidebar-title {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f1f1f1;
+        }
+
+        .selected-items {
+            margin-bottom: 20px;
+        }
+
+        .selected-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        .selected-item .meal {
+            color: #666;
+        }
+
+        .selected-item .dish {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .timer {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #e74c3c;
+            margin: 20px 0;
+        }
+
+        .timer-label {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .submit-vote {
+            width: 100%;
+            padding: 15px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .submit-vote:hover {
+            background: #2ecc71;
+        }
+
+        .submit-vote:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+
+        .special-request {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .special-request input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .request-btn {
+            width: 100%;
+            padding: 10px;
+            background: #f39c12;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .request-count {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-hotel"></i> HostelMS</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="complaint.html">Complaints</a></li>
+                <li><a href="food-feedback.html">Food</a></li>
+                <li><a href="menu-voting.html" class="active">Menu Voting</a></li>
+                <li><a href="attendance.html">Attendance</a></li>
+                <li><a href="washing-machine.html">Laundry</a></li>
+                <li><a href="login.html">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="voting-section">
+        <div class="container">
+            <div class="complaint-header">
+                <h1><i class="fas fa-vote-yea"></i> Vote for Tomorrow's Menu</h1>
+                <p>Choose your favorite dishes based on available ingredients</p>
+            </div>
+
+            <!-- Stock Display -->
+            <div class="stock-display">
+                <div class="stock-title">
+                    <i class="fas fa-boxes"></i> Available Ingredients for Tomorrow
+                </div>
+                <div class="stock-grid" id="stockGrid">
+                    <!-- Stock items will be loaded here -->
+                </div>
+            </div>
+
+            <div class="voting-container">
+                <!-- Main Voting Area -->
+                <div class="voting-main">
+                    <!-- Meal Tabs -->
+                    <div class="meal-tabs">
+                        <button class="meal-tab active" onclick="switchMeal('breakfast')">Breakfast</button>
+                        <button class="meal-tab" onclick="switchMeal('lunch')">Lunch</button>
+                        <button class="meal-tab" onclick="switchMeal('dinner')">Dinner</button>
+                    </div>
+
+                    <!-- Breakfast Options -->
+                    <div id="breakfast-options" class="meal-options">
+                        <div class="voting-card">
+                            <h3>Choose Breakfast</h3>
+                            <div class="options-grid" id="breakfastGrid">
+                                <!-- Options will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lunch Options -->
+                    <div id="lunch-options" class="meal-options" style="display: none;">
+                        <div class="voting-card">
+                            <h3>Choose Lunch</h3>
+                            <div class="options-grid" id="lunchGrid"></div>
+                        </div>
+                    </div>
+
+                    <!-- Dinner Options -->
+                    <div id="dinner-options" class="meal-options" style="display: none;">
+                        <div class="voting-card">
+                            <h3>Choose Dinner</h3>
+                            <div class="options-grid" id="dinnerGrid"></div>
+                        </div>
+                    </div>
+
+                    <!-- Special Request -->
+                    <div class="special-request">
+                        <h4><i class="fas fa-star"></i> Special Request</h4>
+                        <p>Want something else? Request a dish and if 20+ students request, we'll add it!</p>
+                        <input type="text" id="specialDish" placeholder="Enter dish name (e.g., Pav Bhaji)">
+                        <button class="request-btn" onclick="submitSpecialRequest()">
+                            <i class="fas fa-paper-plane"></i> Submit Request
+                        </button>
+                        <div class="request-count" id="requestCount">
+                            Current requests: 12 for Pav Bhaji
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Voting Sidebar -->
+                <div class="voting-sidebar">
+                    <div class="sidebar-title">Your Selections</div>
+                    
+                    <div class="selected-items" id="selectedItems">
+                        <div class="selected-item">
+                            <span class="meal">Breakfast</span>
+                            <span class="dish" id="selectedBreakfast">Not selected</span>
+                        </div>
+                        <div class="selected-item">
+                            <span class="meal">Lunch</span>
+                            <span class="dish" id="selectedLunch">Not selected</span>
+                        </div>
+                        <div class="selected-item">
+                            <span class="meal">Dinner</span>
+                            <span class="dish" id="selectedDinner">Not selected</span>
+                        </div>
+                    </div>
+
+                    <div class="timer-label">Voting Closes In</div>
+                    <div class="timer" id="votingTimer">02:15:30</div>
+
+                    <button class="submit-vote" id="submitVote" onclick="submitVotes()">
+                        <i class="fas fa-check-circle"></i> Submit Votes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="../js/food.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStockData();
+            loadMenuOptions();
+            startVotingTimer();
+            loadVoteCounts();
+        });
+
+        function loadStockData() {
+            const stock = {
+                vegetables: { potato: '10kg', onion: '5kg', tomato: '3kg' },
+                dairy: { paneer: '2kg', milk: '5L', curd: '3kg' },
+                grains: { rice: '15kg', flour: '8kg', dal: '5kg' }
+            };
+            
+            const stockGrid = document.getElementById('stockGrid');
+            let html = '';
+            
+            for (const [category, items] of Object.entries(stock)) {
+                for (const [item, qty] of Object.entries(items)) {
+                    html += `
+                        <div class="stock-item">
+                            <div class="stock-name">${item.charAt(0).toUpperCase() + item.slice(1)}</div>
+                            <div class="stock-qty">${qty}</div>
+                        </div>
+                    `;
+                }
+            }
+            
+            stockGrid.innerHTML = html;
+        }
+
+        function loadMenuOptions() {
+            const options = {
+                breakfast: [
+                    { name: 'Aloo Paratha', desc: 'Stuffed potato paratha with curd', votes: 45, ingredients: ['potato', 'flour'] },
+                    { name: 'Poha', desc: 'Flattened rice with peanuts and lemon', votes: 32, ingredients: ['poha', 'onion'] },
+                    { name: 'Sandwich', desc: 'Grilled vegetable sandwich', votes: 28, ingredients: ['bread', 'tomato'] }
+                ],
+                lunch: [
+                    { name: 'Aloo Matar', desc: 'Potato and peas curry', votes: 38, ingredients: ['potato', 'peas'] },
+                    { name: 'Dal Rice', desc: 'Dal tadka with steamed rice', votes: 42, ingredients: ['dal', 'rice'] },
+                    { name: 'Paneer Roti', desc: 'Paneer sabji with roti', votes: 35, ingredients: ['paneer', 'flour'] }
+                ],
+                dinner: [
+                    { name: 'Chole Bhature', desc: 'Spicy chickpeas with fried bread', votes: 41, ingredients: ['chole', 'flour'] },
+                    { name: 'Veg Biryani', desc: 'Aromatic rice with vegetables', votes: 39, ingredients: ['rice', 'vegetables'] },
+                    { name: 'Rajma Rice', desc: 'Kidney bean curry with rice', votes: 44, ingredients: ['rajma', 'rice'] }
+                ]
+            };
+            
+            ['breakfast', 'lunch', 'dinner'].forEach(meal => {
+                const grid = document.getElementById(`${meal}Grid`);
+                let html = '';
+                
+                options[meal].forEach((option, index) => {
+                    const votePercentage = (option.votes / 100) * 100;
+                    html += `
+                        <div class="option-card" onclick="selectOption('${meal}', '${option.name}', ${index})" id="${meal}-option-${index}">
+                            <div class="option-name">${option.name}</div>
+                            <div class="option-desc">${option.desc}</div>
+                            <div class="option-votes">
+                                <span><i class="fas fa-users"></i> ${option.votes} votes</span>
+                                <span class="vote-count">${Math.round(votePercentage)}%</span>
+                            </div>
+                            <div class="vote-bar">
+                                <div class="vote-progress" style="width: ${votePercentage}%"></div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                grid.innerHTML = html;
+            });
+        }
+
+        let selectedOptions = {
+            breakfast: null,
+            lunch: null,
+            dinner: null
+        };
+
+        function selectOption(meal, dishName, index) {
+            // Remove selected class from all options in this meal
+            document.querySelectorAll(`#${meal}Grid .option-card`).forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked option
+            document.getElementById(`${meal}-option-${index}`).classList.add('selected');
+            
+            // Update selected options
+            selectedOptions[meal] = dishName;
+            
+            // Update sidebar
+            document.getElementById(`selected${meal.charAt(0).toUpperCase() + meal.slice(1)}`).textContent = dishName;
+        }
+
+        function switchMeal(meal) {
+            // Update tabs
+            document.querySelectorAll('.meal-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Show selected meal options
+            document.querySelectorAll('.meal-options').forEach(el => {
+                el.style.display = 'none';
+            });
+            document.getElementById(`${meal}-options`).style.display = 'block';
+        }
+
+        function startVotingTimer() {
+            const endTime = new Date();
+            endTime.setHours(21, 0, 0); // 9 PM
+            
+            const timer = document.getElementById('votingTimer');
+            
+            function updateTimer() {
+                const now = new Date();
+                const diff = endTime - now;
+                
+                if (diff <= 0) {
+                    timer.textContent = 'Voting Closed';
+                    document.getElementById('submitVote').disabled = true;
+                    return;
+                }
+                
+                const hours = Math.floor(diff / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                timer.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+            
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        }
+
+        function loadVoteCounts() {
+            // Load saved votes from localStorage
+            const savedVotes = JSON.parse(localStorage.getItem('userVotes')) || {};
+            if (savedVotes.breakfast) {
+                selectedOptions = savedVotes;
+                // Update UI to show saved selections
+            }
+        }
+
+        function submitVotes() {
+            // Check if all meals are selected
+            if (!selectedOptions.breakfast || !selectedOptions.lunch || !selectedOptions.dinner) {
+                alert('Please select options for all meals before submitting');
+                return;
+            }
+            
+            // Save votes
+            localStorage.setItem('userVotes', JSON.stringify(selectedOptions));
+            
+            // Update vote counts (simulated)
+            showNotification('Your votes have been submitted! Check tomorrow\'s menu at 9:30 PM', 'success');
+            
+            // Disable further voting
+            document.getElementById('submitVote').disabled = true;
+        }
+
+        function submitSpecialRequest() {
+            const dish = document.getElementById('specialDish').value;
+            if (!dish) {
+                alert('Please enter a dish name');
+                return;
+            }
+            
+            // Simulate request submission
+            showNotification(`Request for ${dish} submitted!`, 'success');
+            
+            // Update request count (simulated)
+            document.getElementById('requestCount').innerHTML = 
+                `Current requests: 13 for ${dish} (need 7 more)`;
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
+<script>
+    // Logout function - redirects to front page (index.html)
+    function logout() {
+        // Clear session storage
+        sessionStorage.removeItem('currentUser');
+        sessionStorage.removeItem('sessionExpiry');
+        
+        // Show logout message
+        alert('You have been logged out successfully!');
+        
+        // Redirect to front page (index.html) - NOT dashboard
+        window.location.href = '../index.html';  // Go back to main homepage
+    }
+</script>
+<ul class="nav-links">
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="complaint.html">Complaints</a></li>
+    <li><a href="food-feedback.html">Food</a></li>
+    <li><a href="menu-voting.html" class="active">Menu Voting</a></li>
+    <li><a href="attendance.html">Attendance</a></li>
+    <li><a href="washing-machine.html">Laundry</a></li>
+    <li><a href="profile.html">Profile</a></li>
+    <li><a href="#" onclick="logout()" style="color: #e74c3c; font-weight: bold;" class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a></li>
+</ul>
+<script>
+    // Logout function - redirects to homepage (index.html)
+    function logout() {
+        // Clear session storage
+        sessionStorage.removeItem('currentUser');
+        sessionStorage.removeItem('sessionExpiry');
+        
+        // Show logout message
+        alert('You have been logged out successfully! Thank you for using HostelMS.');
+        
+        // Redirect to homepage (index.html) - the page before login
+        window.location.href = '../index.html';  // Goes back to main landing page
+    }
+
+    // Optional: Check if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentUser = sessionStorage.getItem('currentUser');
+        if (!currentUser) {
+            // If not logged in, they can still browse but with limited access
+            console.log('Guest mode - browsing as guest');
+        }
+    });
+</script>
+
+
+
+
+
+
+
+
+
+
